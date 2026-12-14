@@ -10,43 +10,22 @@ public class Veiculo {
     public Veiculo() {
     }
 
-    public Veiculo(byte modelo, String placa, short hora, short minuto) {
+    public Veiculo(byte modelo, String placa, short hora) {
         this.modelo = modelo;
         this.placa = placa;
         this.hora = hora;
-        this.minuto = minuto;
     }
 
-    public void salvarVeiculo(byte modelo, String placa, short hora, short minuto){
-        this.modelo = modelo;
-        this.placa = placa;
-        this.hora = hora;
-        this.minuto = minuto;
+    public static void mostraVagas(Veiculo[] veiculos){
+        for (int i = 0; i < veiculos.length; i++) {
+            if(veiculos[i].placa.equals("")){
+                System.out.print(" 0");
+            }
+        }
     }
 
     public void mostrarVeiculos(){
-        System.out.println(modelo + " " + placa + " " + hora + " " + minuto);
+        System.out.printf("%s | %s | %d:%d", veiculos[modelo], placa, hora, minuto);
     }
 
-    public void setVeiculos(String[] veiculos) {
-        this.veiculos = veiculos;
-    }
-
-    public void setModelo(byte modelo) {
-        this.modelo = modelo;
-    }
-
-    public void setPlaca(String placa) {
-        this.placa = placa;
-    }
-
-    public void setHora(short hora) {
-        this.hora = hora;
-    }
-
-    public void setMinuto(short minuto) {
-        this.minuto = minuto;
-    }
-
-    
 }

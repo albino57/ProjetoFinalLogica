@@ -4,22 +4,20 @@ import java.util.Scanner;
 
 public class App {
     public static void main(String[] args) throws Exception {
-        byte vagasEstacionamento = 10;
+        byte vagasEstacionamento = 10, opcao;
         Scanner scan = new Scanner(System.in);
         Veiculo[] veiculos = new Veiculo[vagasEstacionamento];
         CLI cli = new CLI();
         VerificarInput verificar = new VerificarInput();
-        byte opcao;
 
         do {
             cli.menu();
             opcao = scan.nextByte();
             switch (opcao) {
-
                 //Registrar Entrada
                 case 1:
                     cli.entradaVeiculo();
-                    byte tipoVeiculo = verificar.verificarTipoVeiculo(cli, scan);
+                    byte modelo = verificar.verificarTipoVeiculo(cli, scan);
 
                     cli.entradaPlaca();
                     String placaVeiculo = verificar.verificarEntradaPlaca(cli, scan);
@@ -27,10 +25,10 @@ public class App {
                     cli.horaEntradaSaida();
                     short horaVeiculo = verificar.verificarHora(cli, scan);
 
-                    cli.minutoEntradaSaida();
-                    short minutoVeiculo = verificar.verificarMinuto(cli, scan);
+                    //cli.minutoEntradaSaida();
+                    //short minutoVeiculo = verificar.verificarMinuto(cli, scan);
 
-                    veiculos[0] = new Veiculo(tipoVeiculo, placaVeiculo, horaVeiculo, minutoVeiculo);
+                    veiculos[0] = new Veiculo(modelo, placaVeiculo, horaVeiculo);
                     break;
 
                 //Registrar Saída
@@ -50,9 +48,13 @@ public class App {
                 case 5:
                     
                     break;
+                
+                case 0:
+                    return;
 
                 default:
                     System.out.println("Opção inválida");
+                    //cli.limparTela();
                     break;
 
             }

@@ -1,6 +1,6 @@
 public class CLI extends Veiculo{
     
-// -------------- ↓ Métodos relacionados ao MENU ↓ -------------- //
+    // -------------- ↓ Métodos relacionados ao MENU ↓ -------------- //
     public void titulo() {
         System.out.println("--- E s t a c i o n a m e n t o   S E N A I ---");
         System.out.println();
@@ -54,7 +54,7 @@ public class CLI extends Veiculo{
         System.out.printf("\n Hora %s é inválida. A hora precisa ser de 0 até 23.", hora);
     }
 
-    public void minutoEntradaSaida(){
+/*    public void minutoEntradaSaida(){
         limparTela();
         titulo();
         System.out.print("Digite o minuto (0-59): ");
@@ -62,8 +62,8 @@ public class CLI extends Veiculo{
     public void minutoEntradaSaidaERRO(String minuto){
         System.out.printf("\n Minuto %s é inválido. O minuto precisa ser de 0 até 59.", minuto);
     }
-
-    public void confirmarEntradaSaida(String palavra, String veiculo, short hora, short minuto){
+    */
+    public void confirmarEntradaSaida(String palavra, String veiculo, short hora){
         System.out.printf("%s do veículo %s Confirmada às %d:%d", palavra, veiculo, hora, minuto);
     }
 // -------------- ↑ Métodos relacionados a ENTRADA/SAÍDA ↑ -------------- //

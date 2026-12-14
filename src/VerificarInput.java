@@ -23,7 +23,7 @@ public class VerificarInput {
     }
 
     public String verificarEntradaPlaca(CLI cli, Scanner scan) {
-        String placa = scan.nextLine().trim(); // trim remove espaços no inicio e no fim caso digitado por acidente.
+        String placa = scan.nextLine().trim(); // trim remove espaços no inicio e no fim, caso digitado por acidente.
         while (placa.length() != 7 || placa.contains(" ")) {
             cli.entradaPlacaERRO(placa);
             cli.digite();
@@ -52,7 +52,7 @@ public class VerificarInput {
         return hora;
     }
 
-    public short verificarMinuto(CLI cli, Scanner scan) {
+/*    public short verificarMinuto(CLI cli, Scanner scan) {
         short minuto = -1;
         while (minuto < 0 || minuto > 59) {
             try {
@@ -69,5 +69,6 @@ public class VerificarInput {
             }
         }
         return minuto;
-    }
+        
+    }*/
 }
