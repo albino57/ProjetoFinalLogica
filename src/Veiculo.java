@@ -4,16 +4,18 @@ public class Veiculo {
     String[] veiculos = { "S A I R", "Moto", "Carro", "Caminhonete" };
     protected byte modelo;
     protected String placa;
-    protected short hora;
-    protected short minuto;
+    protected byte hora;
 
     public Veiculo() {
     }
 
-    public Veiculo(byte modelo, String placa, short hora) {
+    public Veiculo(byte modelo, String placa) {
         this.modelo = modelo;
         this.placa = placa;
-        this.hora = hora;
+    }
+
+    public float calcularValor(int horas){
+        return 0f;
     }
 
     public static void mostraVagas(Veiculo[] veiculos){
@@ -24,8 +26,39 @@ public class Veiculo {
         }
     }
 
-    public void mostrarVeiculos(){
-        System.out.printf("%s | %s | %d:%d", veiculos[modelo], placa, hora, minuto);
+    public static byte buscarVeiculo(Veiculo[] veiculos, String placa){
+        for (byte i = 0; i < veiculos.length; i++) {
+            if(veiculos[i] != null && veiculos[i].getPlaca().equalsIgnoreCase(placa)){
+                System.out.println("ACHEI O I="+i);
+                return i;
+            }
+        }
+        return -1;
     }
 
+    public static byte posicaoLivre(Veiculo[] vaga){
+        for (byte i = 0; i < vaga.length; i++) {
+            if(vaga[i] == null){
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    // ↓ G E T T E R S ↓
+    public String[] getVeiculos() {
+        return veiculos;
+    }
+
+    public byte getModelo() {
+        return modelo;
+    }
+
+    public String getPlaca() {
+        return placa;
+    }
+
+    public short getHora() {
+        return hora;
+    }
 }

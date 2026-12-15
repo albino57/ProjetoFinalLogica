@@ -32,11 +32,11 @@ public class VerificarInput {
         return placa;
     }
 
-    public short verificarHora(CLI cli, Scanner scan) {
-        Short hora = -1;
+    public byte verificarHora(CLI cli, Scanner scan) {
+        byte hora = -1;
         while (hora < 0 || hora > 23) {
             try {
-                hora = scan.nextShort();
+                hora = scan.nextByte();
                 scan.nextLine();
                 if (hora < 0 || hora > 23) { // Entra aqui se digitar o range numérico errado.
                     cli.horaEntradaSaidaERRO(String.valueOf(hora));
@@ -51,24 +51,4 @@ public class VerificarInput {
         }
         return hora;
     }
-
-/*    public short verificarMinuto(CLI cli, Scanner scan) {
-        short minuto = -1;
-        while (minuto < 0 || minuto > 59) {
-            try {
-                minuto = scan.nextShort();
-                scan.nextLine();
-                if (minuto < 0 || minuto > 59) {
-                    cli.minutoEntradaSaidaERRO(String.valueOf(minuto));
-                    cli.digite();
-                }
-            } catch (java.util.InputMismatchException exception) {
-                String entradaInvalida = scan.nextLine().trim();
-                cli.minutoEntradaSaidaERRO(entradaInvalida);
-                cli.digite();
-            }
-        }
-        return minuto;
-        
-    }*/
 }

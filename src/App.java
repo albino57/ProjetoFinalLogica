@@ -4,7 +4,8 @@ import java.util.Scanner;
 
 public class App {
     public static void main(String[] args) throws Exception {
-        byte vagasEstacionamento = 10, opcao;
+        byte vagasEstacionamento = 10, opcao, index, horaVeiculo;
+        String placaVeiculo;
         Scanner scan = new Scanner(System.in);
         Veiculo[] veiculos = new Veiculo[vagasEstacionamento];
         CLI cli = new CLI();
@@ -13,6 +14,8 @@ public class App {
         do {
             cli.menu();
             opcao = scan.nextByte();
+            scan.nextLine();
+
             switch (opcao) {
                 //Registrar Entrada
                 case 1:
@@ -20,19 +23,36 @@ public class App {
                     byte modelo = verificar.verificarTipoVeiculo(cli, scan);
 
                     cli.entradaPlaca();
-                    String placaVeiculo = verificar.verificarEntradaPlaca(cli, scan);
+                    placaVeiculo = verificar.verificarEntradaPlaca(cli, scan);
 
-                    cli.horaEntradaSaida();
-                    short horaVeiculo = verificar.verificarHora(cli, scan);
+                    index = Veiculo.posicaoLivre(veiculos);
+                    veiculos[index] = new Moto(modelo, placaVeiculo);
 
-                    //cli.minutoEntradaSaida();
-                    //short minutoVeiculo = verificar.verificarMinuto(cli, scan);
+                    cli.confirmarEntradaSaida(modelo, placaVeiculo);
+                    cli.pausa(scan);
+                    cli.limparTela();
 
-                    veiculos[0] = new Veiculo(modelo, placaVeiculo, horaVeiculo);
                     break;
 
                 //Registrar Saída
                 case 2:
+                    //Encontra a placa
+                    cli.entradaPlaca();
+                    placaVeiculo = verificar.verificarEntradaPlaca(cli, scan);
+                    index = Veiculo.buscarVeiculo(veiculos, placaVeiculo);
+                    
+                    if(index == -1){
+                        cli.imprimirSaidaERRO(placaVeiculo);
+                    }else{
+                        //Faz o calculo do estacionamento
+                        cli.horaEntradaSaida();
+                        horaVeiculo = verificar.verificarHora(cli, scan);
+                        float valorPagar = veiculos[index].calcularValor(horaVeiculo);
+
+                        cli.imprimirSaida(veiculos, index, horaVeiculo, valorPagar);
+                    }
+                    
+
 
                     break;
                 

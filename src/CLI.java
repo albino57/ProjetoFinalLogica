@@ -1,8 +1,11 @@
+import java.util.Scanner;
+
 public class CLI extends Veiculo{
+    Scanner scanner = new Scanner(System.in);
     
     // -------------- ↓ Métodos relacionados ao MENU ↓ -------------- //
     public void titulo() {
-        System.out.println("--- E s t a c i o n a m e n t o   S E N A I ---");
+        System.out.println("\n--- E s t a c i o n a m e n t o   S E N A I ---");
         System.out.println();
     }
 
@@ -54,19 +57,30 @@ public class CLI extends Veiculo{
         System.out.printf("\n Hora %s é inválida. A hora precisa ser de 0 até 23.", hora);
     }
 
-/*    public void minutoEntradaSaida(){
-        limparTela();
-        titulo();
-        System.out.print("Digite o minuto (0-59): ");
+    public void confirmarEntradaSaida(byte modelo, String placa){
+        System.out.printf("\n > Veículo %s da placa %s foi confirmada!", veiculos[modelo], placa);
     }
-    public void minutoEntradaSaidaERRO(String minuto){
-        System.out.printf("\n Minuto %s é inválido. O minuto precisa ser de 0 até 59.", minuto);
-    }
-    */
-    public void confirmarEntradaSaida(String palavra, String veiculo, short hora){
-        System.out.printf("%s do veículo %s Confirmada às %d:%d", palavra, veiculo, hora, minuto);
+
+    public void pausa(Scanner scanner){
+        System.out.print("\n\n > Precione ENTER para continuar.");
+        scanner.nextLine();
     }
 // -------------- ↑ Métodos relacionados a ENTRADA/SAÍDA ↑ -------------- //
+// -------------- ↓ Métodos relacionados a SAÍDA ↓ -------------- //
+    public void imprimirSaida(Veiculo[] veiculos, byte index, byte hora, float valor){
+        limparTela();
+        titulo();
+        System.out.printf(" > %s %s | %d h | valor a pagar: R$ %.2f", veiculos[index].modelo, veiculos[index].placa, hora, valor);
+        pausa(scanner);
+    }
+    public void imprimirSaidaERRO(String placa){
+        limparTela();
+        titulo();
+        System.out.printf(" > Placa '%s' não foi encontrada", placa);
+        pausa(scanner);
+    }
+// -------------- ↑ Métodos relacionados a SAÍDA ↑ -------------- //
+
 
     public void limparTela() { //Método gerado por AI local Gemma 4 12B it qat
         try {
