@@ -75,7 +75,7 @@ public class CLI extends Veiculo{
     }
 
     public void confirmarEntradaSaida(byte modelo, String placa){
-        System.out.printf("\n > Veículo %s da placa %s foi confirmada!", veiculos[modelo], placa);
+        System.out.printf("\n > Veículo %s da placa %s foi confirmada!", veiculos[modelo-1], placa);
     }
 
     public void pausa(Scanner scanner){
