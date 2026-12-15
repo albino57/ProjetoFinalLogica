@@ -2,6 +2,6 @@
 
 ## Integrantes
 ### Rafael Albino
-### Bernardo
-### Kassia
+### Bernardo Cantú
+### Kassia Oliveira
 
