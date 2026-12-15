@@ -16,7 +16,7 @@ public class Veiculo {
         this.placa = placa;
     }
 
-    public float calcularValor(int horas){
+    public float calcularValor(byte horas){
         return 0f;
     }
 

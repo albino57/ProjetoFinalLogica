@@ -38,6 +38,8 @@ public class App {
                             veiculos[index] = new Moto(tipo, modelo, placaVeiculo);
                         }else if(tipo == 2){
                             veiculos[index] = new Carro(tipo, modelo, placaVeiculo);
+                        }else if(tipo == 3){
+                            veiculos[index] = new Caminhonete(tipo, modelo, placaVeiculo);
                         }
 
 

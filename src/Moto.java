@@ -5,7 +5,7 @@ public class Moto extends Veiculo {
     }
 
     @Override
-    public float calcularValor(int horas){
+    public float calcularValor(byte horas){
         return 6.0f + (horas -1) * 3.0f;
     }
 }
