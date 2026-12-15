@@ -42,7 +42,6 @@ public class App {
                             veiculos[index] = new Caminhonete(tipo, modelo, placaVeiculo);
                         }
 
-
                         cli.confirmarEntradaSaida(tipo, modelo, placaVeiculo);
                         cli.pausa(scan);
                         cli.limparTela();
