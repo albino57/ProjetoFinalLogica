@@ -99,6 +99,13 @@ public class CLI extends Veiculo{
         pausa(scanner);
     }
 
+    public void placaRepetida(String placa){
+        limparTela();
+        titulo();
+        System.out.printf(" > Placa %s já está no estacionamento, digite outra placa. < ", placa);
+        pausa(scanner);
+    }
+
     public void estacionamentoVazio(){
         limparTela();
         titulo();

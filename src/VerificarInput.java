@@ -42,6 +42,16 @@ public class VerificarInput {
         return placa.toUpperCase();
     }
 
+    public boolean verificarPlacaRepetida(CLI cli, String placa, Veiculo[] veiculos){
+        for (int i = 0; i < veiculos.length; i++) {
+            if(veiculos[i] != null && veiculos[i].placa.equals(placa)){
+                cli.placaRepetida(placa);
+                return true;
+            }
+        }
+        return false;
+    }
+
     public byte verificarHora(CLI cli, Scanner scan) {
         byte hora = -1;
         while (hora < 0 || hora > 23) {

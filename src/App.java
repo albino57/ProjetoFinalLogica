@@ -33,18 +33,22 @@ public class App {
                         cli.entradaPlaca();
                         placaVeiculo = verificar.verificarPlaca(cli, scan);
 
-                        //Um tipo de seletor para criador o objeto da classe certa.
-                        if(tipo == 1){
-                            veiculos[index] = new Moto(tipo, modelo, placaVeiculo);
-                        }else if(tipo == 2){
-                            veiculos[index] = new Carro(tipo, modelo, placaVeiculo);
-                        }else if(tipo == 3){
-                            veiculos[index] = new Caminhonete(tipo, modelo, placaVeiculo);
-                        }
+                        boolean repetida = verificar.verificarPlacaRepetida(cli, placaVeiculo, veiculos);
 
-                        cli.confirmarEntradaSaida(tipo, modelo, placaVeiculo);
-                        cli.pausa(scan);
-                        cli.limparTela();
+                        if(repetida == false){
+                            //Um tipo de seletor para criador o objeto da classe certa.
+                            if(tipo == 1){
+                                veiculos[index] = new Moto(tipo, modelo, placaVeiculo);
+                            }else if(tipo == 2){
+                                veiculos[index] = new Carro(tipo, modelo, placaVeiculo);
+                            }else if(tipo == 3){
+                                veiculos[index] = new Caminhonete(tipo, modelo, placaVeiculo);
+                            }
+
+                            cli.confirmarEntradaSaida(tipo, modelo, placaVeiculo);
+                            cli.pausa(scan);
+                            cli.limparTela();
+                        }
                     }
                     break;
 
