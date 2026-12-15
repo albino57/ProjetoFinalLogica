@@ -10,16 +10,6 @@ public class CLI extends Veiculo{
     }
 
     // -------------- ↓ Métodos relacionados ao MENU ↓ -------------- //
-    public void vagasLivres(){
-        if(Veiculo.vagasLivres(veiculos) > 9){
-            System.out.printf("\t\t\t\t     ║Vagas %d║\n", Veiculo.vagasLivres(veiculos));
-        }else if(Veiculo.vagasLivres(veiculos) > 0){
-            System.out.printf("\t\t\t\t     ║Vagas 0%d║\n", Veiculo.vagasLivres(veiculos));
-        }else{
-            System.out.print("\t\t\t\t   ║L o t a d o║\n");
-        }
-    }
-
     public void titulo() {
         System.out.println("--- E s t a c i o n a m e n t o   S E N A I ---");
         System.out.println();
@@ -37,23 +27,42 @@ public class CLI extends Veiculo{
         System.out.println("3} Listar Vagas");
         System.out.println("4} Buscar por Placa");
         System.out.println("5} Relatório do Dia");
-        System.out.printf("\n0} %s", super.veiculos[0]);
+        System.out.printf("\n0} %s", tipoVeiculos[0]);
         digite();
+    }
+
+    public void vagasLivres(){
+        if(Veiculo.vagasLivres(veiculos) > 9){
+            System.out.printf("\t\t\t\t     ║Vagas %d║\n", Veiculo.vagasLivres(veiculos));
+        }else if(Veiculo.vagasLivres(veiculos) > 0){
+            System.out.printf("\t\t\t\t     ║Vagas 0%d║\n", Veiculo.vagasLivres(veiculos));
+        }else{
+            System.out.print("\t\t\t\t   ║L o t a d o║\n");
+        }
     }
 // -------------- ↑ Métodos relacionados ao MENU ↑ -------------- //
 
 // -------------- ↓ Métodos relacionados a ENTRADA/SAÍDA ↓ -------------- //
-    public void entradaVeiculo() {
+    public void entradaTipoVeiculo() {
         limparTela();
         titulo();
         System.out.println("Escolha o tipo de Veículo: ");
-        System.out.printf("\n1} %s", super.veiculos[1]);
-        System.out.printf("\n2} %s", super.veiculos[2]);
-        System.out.printf("\n3} %s", super.veiculos[3]);
+        System.out.printf("\n1} %s", tipoVeiculos[1]);
+        System.out.printf("\n2} %s", tipoVeiculos[2]);
+        System.out.printf("\n3} %s", tipoVeiculos[3]);
         digite();
     }
     public void entradaVeiculoERRO(String tipoVeiculo){
         System.out.printf("\nVeículo %s não existe. Digite o número correto do veículo existente.", tipoVeiculo);
+    }
+
+    public void entradaModelo(){
+        limparTela();
+        titulo();
+        System.out.print("Digite o modelo do veículo (Palio): ");
+    }
+    public void entradaModeloERRO(String modelo){
+        System.out.printf("\n Modelo %s é inválida. Digite o Modelo sem caracter especial e até 15 letras.", modelo);
     }
 
     public void entradaPlaca(){
@@ -74,8 +83,8 @@ public class CLI extends Veiculo{
         System.out.printf("\n Hora %s é inválida. A hora precisa ser de 0 até 23.", hora);
     }
 
-    public void confirmarEntradaSaida(byte modelo, String placa){
-        System.out.printf("\n > Veículo %s da placa %s foi confirmada!", veiculos[modelo-1], placa);
+    public void confirmarEntradaSaida(byte tipo, String modelo, String placa){
+        System.out.printf("\n > %s %s de placa %s foi confirmada!", tipoVeiculos[tipo], modelo, placa);
     }
 
     public void pausa(Scanner scanner){
@@ -87,6 +96,13 @@ public class CLI extends Veiculo{
         limparTela();
         titulo();
         System.out.print(" > Estacionamento Lotado < ");
+        pausa(scanner);
+    }
+
+    public void estacionamentoVazio(){
+        limparTela();
+        titulo();
+        System.out.print(" > Estacionamento está Vazio e NÃO é possível fazer buscas. < ");
         pausa(scanner);
     }
 // -------------- ↑ Métodos relacionados a ENTRADA/SAÍDA ↑ -------------- //

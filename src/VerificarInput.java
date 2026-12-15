@@ -3,14 +3,14 @@ import java.util.Scanner;
 public class VerificarInput {
 
     // Bloco de try catch construído com ajuda de modelo de AI de nuvem Google.
-    public byte verificarTipoVeiculo(CLI cli, Scanner scan) {
-        byte tipoVeiculo = -1;
-        while (tipoVeiculo < 0 || tipoVeiculo > cli.veiculos.length) {
+    public byte verificarTipo(CLI cli, Scanner scan) {
+        byte tipo = -1;
+        while (tipo < 0 || tipo > cli.veiculos.length) {
             try {
-                tipoVeiculo = scan.nextByte();
+                tipo = scan.nextByte();
                 scan.nextLine();
-                if (tipoVeiculo < 0 || tipoVeiculo > cli.veiculos.length) {
-                    cli.entradaVeiculoERRO(String.valueOf(tipoVeiculo));
+                if (tipo < 0 || tipo > cli.veiculos.length) {
+                    cli.entradaVeiculoERRO(String.valueOf(tipo));
                     cli.digite();
                 }
             } catch (java.util.InputMismatchException exception) {
@@ -19,17 +19,27 @@ public class VerificarInput {
                 cli.digite();
             }
         }
-        return tipoVeiculo;
+        return tipo;
     }
 
-    public String verificarEntradaPlaca(CLI cli, Scanner scan) {
+    public String verificarModelo(CLI cli, Scanner scan) {
+        String modelo = scan.nextLine().trim().replaceAll("\\s+", " "); //Sugestão (replaceAll) de modelo AI de nuvem Google.
+        while (!modelo.matches("[a-zA-ZÀ-ÿ0-9 ]{1,15}")) {
+            cli.entradaModeloERRO(modelo);
+            cli.digite();
+            modelo = scan.nextLine().trim();
+        }
+        return modelo;
+    }
+
+    public String verificarPlaca(CLI cli, Scanner scan) {
         String placa = scan.nextLine().trim(); // trim remove espaços no inicio e no fim, caso digitado por acidente.
         while (placa.length() != 7 || placa.contains(" ")) {
             cli.entradaPlacaERRO(placa);
             cli.digite();
             placa = scan.nextLine().trim();
         }
-        return placa;
+        return placa.toUpperCase();
     }
 
     public byte verificarHora(CLI cli, Scanner scan) {

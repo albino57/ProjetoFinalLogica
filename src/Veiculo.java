@@ -1,15 +1,17 @@
 public class Veiculo {
     // A primeira posição do vetor é o SAIR, isso foi feito para tornar automático
     // lá na Classe principal o IF que verifica o tipoVeiculo.
-    String[] veiculos = { "S A I R", "Moto", "Carro", "Caminhonete" };
-    protected byte modelo;
+    String[] tipoVeiculos = { "S A I R", "Moto", "Carro", "Caminhonete" };
+    protected byte tipo;
+    protected String modelo;
     protected String placa;
     protected byte hora;
 
     public Veiculo() {
     }
 
-    public Veiculo(byte modelo, String placa) {
+    public Veiculo(byte tipo, String modelo, String placa) {
+        this.tipo = tipo;
         this.modelo = modelo;
         this.placa = placa;
     }
@@ -47,12 +49,12 @@ public class Veiculo {
     }
 
     // ↓ G E T T E R S ↓
-    public String[] getVeiculos() {
-        return veiculos;
+    public String[] getTipoVeiculos() {
+        return tipoVeiculos;
     }
 
-    public byte getModelo() {
-        return modelo;
+    public byte getTipo() {
+        return tipo;
     }
 
     public String getPlaca() {
