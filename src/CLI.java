@@ -2,10 +2,26 @@ import java.util.Scanner;
 
 public class CLI extends Veiculo{
     Scanner scanner = new Scanner(System.in);
+    protected Veiculo[] veiculos; // referência do vetor veiculos
     
+    //Construtor.
+    public CLI(Veiculo[] veiculos) {
+        this.veiculos = veiculos;
+    }
+
     // -------------- ↓ Métodos relacionados ao MENU ↓ -------------- //
+    public void vagasLivres(){
+        if(Veiculo.vagasLivres(veiculos) > 9){
+            System.out.printf("\t\t\t\t     ║Vagas %d║\n", Veiculo.vagasLivres(veiculos));
+        }else if(Veiculo.vagasLivres(veiculos) > 0){
+            System.out.printf("\t\t\t\t     ║Vagas 0%d║\n", Veiculo.vagasLivres(veiculos));
+        }else{
+            System.out.print("\t\t\t\t   ║L o t a d o║\n");
+        }
+    }
+
     public void titulo() {
-        System.out.println("\n--- E s t a c i o n a m e n t o   S E N A I ---");
+        System.out.println("--- E s t a c i o n a m e n t o   S E N A I ---");
         System.out.println();
     }
 
@@ -15,12 +31,13 @@ public class CLI extends Veiculo{
 
     public void menu() {
         titulo();
+        vagasLivres();
         System.out.println("1} Registrar Entrada");
         System.out.println("2} Registrar Saída");
         System.out.println("3} Listar Vagas");
         System.out.println("4} Buscar por Placa");
         System.out.println("5} Relatório do Dia");
-        System.out.printf("\n0} %s", veiculos[0]);
+        System.out.printf("\n0} %s", super.veiculos[0]);
         digite();
     }
 // -------------- ↑ Métodos relacionados ao MENU ↑ -------------- //
@@ -30,9 +47,9 @@ public class CLI extends Veiculo{
         limparTela();
         titulo();
         System.out.println("Escolha o tipo de Veículo: ");
-        System.out.printf("\n1} %s", veiculos[1]);
-        System.out.printf("\n2} %s", veiculos[2]);
-        System.out.printf("\n3} %s", veiculos[3]);
+        System.out.printf("\n1} %s", super.veiculos[1]);
+        System.out.printf("\n2} %s", super.veiculos[2]);
+        System.out.printf("\n3} %s", super.veiculos[3]);
         digite();
     }
     public void entradaVeiculoERRO(String tipoVeiculo){
@@ -64,6 +81,13 @@ public class CLI extends Veiculo{
     public void pausa(Scanner scanner){
         System.out.print("\n\n > Precione ENTER para continuar.");
         scanner.nextLine();
+    }
+
+    public void semVagas(){
+        limparTela();
+        titulo();
+        System.out.print(" > Estacionamento Lotado < ");
+        pausa(scanner);
     }
 // -------------- ↑ Métodos relacionados a ENTRADA/SAÍDA ↑ -------------- //
 // -------------- ↓ Métodos relacionados a SAÍDA ↓ -------------- //

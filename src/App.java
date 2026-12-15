@@ -4,11 +4,11 @@ import java.util.Scanner;
 
 public class App {
     public static void main(String[] args) throws Exception {
-        byte vagasEstacionamento = 10, opcao, index, horaVeiculo;
+        byte vagasEstacionamento = 10, opcao, index, horaVeiculo, modelo;
         String placaVeiculo;
         Scanner scan = new Scanner(System.in);
         Veiculo[] veiculos = new Veiculo[vagasEstacionamento];
-        CLI cli = new CLI();
+        CLI cli = new CLI(veiculos);
         VerificarInput verificar = new VerificarInput();
 
         do {
@@ -19,19 +19,24 @@ public class App {
             switch (opcao) {
                 //Registrar Entrada
                 case 1:
-                    cli.entradaVeiculo();
-                    byte modelo = verificar.verificarTipoVeiculo(cli, scan);
-
-                    cli.entradaPlaca();
-                    placaVeiculo = verificar.verificarEntradaPlaca(cli, scan);
-
                     index = Veiculo.posicaoLivre(veiculos);
-                    veiculos[index] = new Moto(modelo, placaVeiculo);
 
-                    cli.confirmarEntradaSaida(modelo, placaVeiculo);
-                    cli.pausa(scan);
-                    cli.limparTela();
+                    if(index == -1){
+                        cli.semVagas();
+                    }else{
+                        cli.entradaVeiculo();
+                        modelo = verificar.verificarTipoVeiculo(cli, scan);
 
+                        cli.entradaPlaca();
+                        placaVeiculo = verificar.verificarEntradaPlaca(cli, scan);
+
+                    
+                        veiculos[index] = new Moto(modelo, placaVeiculo);
+
+                        cli.confirmarEntradaSaida(modelo, placaVeiculo);
+                        cli.pausa(scan);
+                        cli.limparTela();
+                    }
                     break;
 
                 //Registrar Saída
@@ -50,9 +55,9 @@ public class App {
                         float valorPagar = veiculos[index].calcularValor(horaVeiculo);
 
                         cli.imprimirSaida(veiculos, index, horaVeiculo, valorPagar);
-                    }
-                    
 
+                        veiculos[index] = null;
+                    }
 
                     break;
                 
@@ -70,7 +75,7 @@ public class App {
                     break;
                 
                 case 0:
-                    return;
+                    break;
 
                 default:
                     System.out.println("Opção inválida");

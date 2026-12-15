@@ -18,18 +18,19 @@ public class Veiculo {
         return 0f;
     }
 
-    public static void mostraVagas(Veiculo[] veiculos){
+    public static byte vagasLivres(Veiculo[] veiculos){
+        byte vagas = 0;
         for (int i = 0; i < veiculos.length; i++) {
-            if(veiculos[i].placa.equals("")){
-                System.out.print(" 0");
+            if(veiculos[i] == null){
+                vagas++;
             }
         }
+        return vagas;
     }
 
     public static byte buscarVeiculo(Veiculo[] veiculos, String placa){
         for (byte i = 0; i < veiculos.length; i++) {
             if(veiculos[i] != null && veiculos[i].getPlaca().equalsIgnoreCase(placa)){
-                System.out.println("ACHEI O I="+i);
                 return i;
             }
         }
