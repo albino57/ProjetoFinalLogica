@@ -1,7 +1,7 @@
 public class Moto extends Veiculo {
 
-    public Moto(byte tipo, String modelo, String placa) {
-        super(tipo, modelo, placa);
+    public Moto(byte tipo, String modelo, String placa, String tipoNome) {
+        super(tipo, modelo, placa, tipoNome);
     }
 
     @Override

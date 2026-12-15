@@ -5,7 +5,7 @@ import java.util.Scanner;
 public class App {
     public static void main(String[] args) throws Exception {
         byte vagasEstacionamento = 10, opcao, index, horaVeiculo, tipo;
-        String placaVeiculo, modelo;
+        String placaVeiculo, modelo, tipoNome="";
         Scanner scan = new Scanner(System.in);
         Veiculo[] veiculos = new Veiculo[vagasEstacionamento];
         CLI cli = new CLI(veiculos);
@@ -26,6 +26,9 @@ public class App {
                     }else{
                         cli.entradaTipoVeiculo();
                         tipo = verificar.verificarTipo(cli, scan);
+                        if(tipo == 1) tipoNome = "Moto";
+                        else if(tipo == 2) tipoNome = "Carro";
+                        else if(tipo == 3) tipoNome = "Caminhonete";
 
                         cli.entradaModelo();
                         modelo = verificar.verificarModelo(cli, scan);
@@ -38,11 +41,11 @@ public class App {
                         if(repetida == false){
                             //Um tipo de seletor para criador o objeto da classe certa.
                             if(tipo == 1){
-                                veiculos[index] = new Moto(tipo, modelo, placaVeiculo);
+                                veiculos[index] = new Moto(tipo, modelo, placaVeiculo, tipoNome);
                             }else if(tipo == 2){
-                                veiculos[index] = new Carro(tipo, modelo, placaVeiculo);
+                                veiculos[index] = new Carro(tipo, modelo, placaVeiculo, tipoNome);
                             }else if(tipo == 3){
-                                veiculos[index] = new Caminhonete(tipo, modelo, placaVeiculo);
+                                veiculos[index] = new Caminhonete(tipo, modelo, placaVeiculo, tipoNome);
                             }
 
                             cli.confirmarEntradaSaida(tipo, modelo, placaVeiculo);
@@ -80,11 +83,31 @@ public class App {
                 
                 //Listar Vagas
                 case 3:
-
+                    if(Veiculo.vagasLivres(veiculos) == veiculos.length){
+                        cli.estacionamentoVazio();
+                    }else{
+                        cli.limparTela();
+                        cli.titulo();
+                        for (byte i = 0; i < veiculos.length; i++) {
+                            if(veiculos[i] != null){
+                                cli.mostrarVeiculo(veiculos, i);
+                            }
+                        }
+                        cli.pausa(scan);
+                    }
                     break;
+
                 //Buscar por Placa
                 case 4:
-                    
+                    if(Veiculo.vagasLivres(veiculos) == veiculos.length){
+                        cli.estacionamentoVazio();
+                    }else{
+                        cli.entradaPlaca();
+                        placaVeiculo = verificar.verificarPlaca(cli, scan);
+                        index = Veiculo.buscarVeiculo(veiculos, placaVeiculo);
+
+                        cli.mostrarVeiculoPorPlaca(veiculos, index);
+                    }
                     break;
                 //Relatório do Dia
                 case 5:

@@ -3,6 +3,7 @@ public class Veiculo {
     // lá na Classe principal o IF que verifica o tipoVeiculo.
     String[] tipoVeiculos = { "S A I R", "Moto", "Carro", "Caminhonete" };
     protected byte tipo;
+    protected String tipoNome;
     protected String modelo;
     protected String placa;
     protected byte hora;
@@ -10,10 +11,11 @@ public class Veiculo {
     public Veiculo() {
     }
 
-    public Veiculo(byte tipo, String modelo, String placa) {
+    public Veiculo(byte tipo, String modelo, String placa, String tipoNome) {
         this.tipo = tipo;
         this.modelo = modelo;
         this.placa = placa;
+        this.tipoNome = tipoNome;
     }
 
     public float calcularValor(byte horas){
@@ -49,7 +51,7 @@ public class Veiculo {
     }
 
     // ↓ G E T T E R S ↓
-    public String[] getTipoVeiculos() {
+    public String[] getTipoVeiculos(byte i) {
         return tipoVeiculos;
     }
 
@@ -64,4 +66,13 @@ public class Veiculo {
     public short getHora() {
         return hora;
     }
+
+    public String getModelo() {
+        return modelo;
+    }
+
+    public String getTipoNome() {
+        return tipoNome;
+    }
+    
 }

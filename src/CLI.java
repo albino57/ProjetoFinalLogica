@@ -126,6 +126,23 @@ public class CLI extends Veiculo{
         System.out.printf(" > Placa '%s' não foi encontrada", placa);
         pausa(scanner);
     }
+
+    public void mostrarVeiculoPorPlaca(Veiculo[] veiculos, byte index){
+        limparTela();
+        titulo();
+        System.out.printf("Veículo: %s", veiculos[index].modelo);
+        System.out.printf("\nPlaca: %s", veiculos[index].placa);
+        System.out.printf("\nVaga N: %s", index);
+        pausa(scanner);
+    }
+
+    public void mostrarVeiculo(Veiculo[] veiculos, byte index){
+        System.out.printf(" > Vaga %d | ", index);
+        System.out.printf("%s | ", veiculos[index].getTipoNome());
+        System.out.printf("%s | ", veiculos[index].getPlaca());
+        System.out.printf("%s | ", veiculos[index].getModelo());
+        System.out.println();
+    } 
 // -------------- ↑ Métodos relacionados a SAÍDA ↑ -------------- //
 
 
