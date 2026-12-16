@@ -142,7 +142,20 @@ public class CLI extends Veiculo{
         System.out.printf("%s | ", veiculos[index].getPlaca());
         System.out.printf("%s | ", veiculos[index].getModelo());
         System.out.println();
-    } 
+    }
+    
+    public void relatorioDia(float total, byte moto, byte carro, byte caminhonete, byte patio, byte livre){
+        limparTela();
+        titulo();
+        System.out.println("=== Relatório do dia ===");
+        System.out.printf("\nTotal arrecadado-----: R$ %.2f", total);
+        System.out.printf("\nSaída de Motos-------: %d", moto);
+        System.out.printf("\nSaída de Carros------: %d", carro);
+        System.out.printf("\nSaída de Caminhonetes: %d", caminhonete);
+        System.out.printf("\nVeículos no Pátio----: %d", patio);
+        System.out.printf("\nVagas Livres---------: %d", livre);
+        pausa(scanner);
+    }
 // -------------- ↑ Métodos relacionados a SAÍDA ↑ -------------- //
 
 

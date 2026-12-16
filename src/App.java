@@ -4,7 +4,8 @@ import java.util.Scanner;
 
 public class App {
     public static void main(String[] args) throws Exception {
-        byte vagasEstacionamento = 10, opcao, index, horaVeiculo, tipo;
+        byte vagasEstacionamento = 10, opcao, index, horaVeiculo, tipo, saidaMoto=0, saidaCarro=0, saidaCaminhonete=0;
+        float totalArrecadado=0f;
         String placaVeiculo, modelo, tipoNome="";
         Scanner scan = new Scanner(System.in);
         Veiculo[] veiculos = new Veiculo[vagasEstacionamento];
@@ -72,9 +73,20 @@ public class App {
                             cli.horaEntradaSaida();
                             horaVeiculo = verificar.verificarHora(cli, scan);
                             float valorPagar = veiculos[index].calcularValor(horaVeiculo);
-    
+                            
+                            //Bloco de lógica do acumulo do dia, usa muito no case 5 de 'Relatório do Dia'
+                            totalArrecadado += valorPagar;
+                            
+                            if(veiculos[index].getTipoNome().equals("Moto")){
+                                saidaMoto++;
+                            }else if(veiculos[index].getTipoNome().equals("Carro")){
+                                saidaCarro++;
+                            }else if(veiculos[index].getTipoNome().equals("Caminhonete")){
+                                saidaCaminhonete++;
+                            }
+                            
                             cli.imprimirSaida(veiculos, index, horaVeiculo, valorPagar);
-    
+                            
                             veiculos[index] = null;
                         }
                     }
@@ -111,7 +123,12 @@ public class App {
                     break;
                 //Relatório do Dia
                 case 5:
-                    
+                        byte patioQTD = 0, livreQTD = 0;
+                        patioQTD = (byte) veiculos.length;
+                        //Aqui faz a conta do tamanho do vetor - vagas livres.
+                        patioQTD -= Veiculo.vagasLivres(veiculos); 
+                        livreQTD = Veiculo.vagasLivres(veiculos);
+                        cli.relatorioDia(totalArrecadado, saidaMoto, saidaCarro, saidaCaminhonete, patioQTD, livreQTD);
                     break;
                 
                 case 0:
